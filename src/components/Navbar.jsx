@@ -1,8 +1,11 @@
 
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 
 function Navbar() {
+    const [menuOpen, setMenuOpen] = useState(false)
+
     const cartItems = useSelector(state => state.cart.items)
     const isAuthenticated = useSelector(state => state.auth.isAuthenticated)
 
@@ -11,56 +14,81 @@ function Navbar() {
         0
     )
 
+    const closeMenu = () => setMenuOpen(false)
+
+    const navClass = ({ isActive }) =>
+        `premium-nav-link ${isActive ? 'active' : ''}`
+
     return (
-        <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
+        <nav className="premium-navbar">
             <div className="container">
-                <Link className="navbar-brand fw-bold" to="/">
-                    E-Commerce Store
-                </Link>
+                <div className="premium-navbar-inner">
 
-                <div className="navbar-nav ms-auto">
-                    <Link className="nav-link" to="/">
-                        Home
-                    </Link>
-
-                    <Link className="nav-link" to="/products">
-                        Products
-                    </Link>
-
-                    <Link className="nav-link" to="/cart">
-                        Cart
-                        <span className="badge bg-success ms-1">
-                            {cartCount}
+                    <Link to="/" className="premium-brand" onClick={closeMenu}>
+                        <span className="brand-symbol">✦</span>
+                        <span>
+                            <strong>EVERGREEN</strong>
+                            <small>THE PREMIUM STORE</small>
                         </span>
                     </Link>
 
-                    {isAuthenticated && (
-                        <>
-                            <Link className="nav-link" to="/checkout">
-                                Checkout
-                            </Link>
+                    <button
+                        type="button"
+                        className="mobile-menu-toggle"
+                        onClick={() => setMenuOpen(!menuOpen)}
+                        aria-label="Toggle navigation"
+                        aria-expanded={menuOpen}
+                    >
+                        {menuOpen ? '✕' : '☰'}
+                    </button>
 
-                            <Link className="nav-link" to="/orders">
-                                My Orders
-                            </Link>
+                    <div className={`premium-nav-menu ${menuOpen ? 'show' : ''}`}>
 
-                            <Link className="nav-link" to="/profile">
-                                My Profile
-                            </Link>
-                        </>
-                    )}
+                        <NavLink to="/" end className={navClass} onClick={closeMenu}>
+                            Home
+                        </NavLink>
 
-                    {!isAuthenticated && (
-                        <>
-                            <Link className="nav-link" to="/login">
-                                Login
-                            </Link>
+                        <NavLink to="/products" className={navClass} onClick={closeMenu}>
+                            Shop
+                        </NavLink>
 
-                            <Link className="nav-link" to="/register">
-                                Register
-                            </Link>
-                        </>
-                    )}
+                        <NavLink to="/cart" className={navClass} onClick={closeMenu}>
+                            Cart
+                            <span className="cart-count">{cartCount}</span>
+                        </NavLink>
+
+                        {isAuthenticated && (
+                            <>
+                                <NavLink to="/checkout" className={navClass} onClick={closeMenu}>
+                                    Checkout
+                                </NavLink>
+
+                                <NavLink to="/orders" className={navClass} onClick={closeMenu}>
+                                    My Orders
+                                </NavLink>
+
+                                <NavLink to="/profile" className={navClass} onClick={closeMenu}>
+                                    My Profile
+                                </NavLink>
+                            </>
+                        )}
+
+                        {!isAuthenticated && (
+                            <>
+                                <NavLink to="/login" className={navClass} onClick={closeMenu}>
+                                    Login
+                                </NavLink>
+
+                                <Link
+                                    to="/register"
+                                    className="premium-register-btn"
+                                    onClick={closeMenu}
+                                >
+                                    Create Account
+                                </Link>
+                            </>
+                        )}
+                    </div>
                 </div>
             </div>
         </nav>
