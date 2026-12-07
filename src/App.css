@@ -1,0 +1,107 @@
+/* Application-wide styles */
+
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 45px 20px;
+}
+
+.page-title {
+  font-size: 38px;
+  color: #183426;
+  margin-bottom: 12px;
+}
+
+.page-subtitle {
+  color: #777c72;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+/* Common buttons */
+
+.btn-premium {
+  background: #244333;
+  color: white;
+  border: 1px solid #244333;
+  padding: 12px 22px;
+  font-weight: 600;
+  transition: .2s ease;
+}
+
+.btn-premium:hover {
+  background: #183426;
+  color: white;
+}
+
+.btn-outline-premium {
+  background: transparent;
+  color: #244333;
+  border: 1px solid #244333;
+  padding: 11px 22px;
+}
+
+.btn-outline-premium:hover {
+  background: #244333;
+  color: white;
+}
+
+/* Common form fields */
+
+.form-control,
+.form-select {
+  border: 1px solid #deded3;
+  border-radius: 2px;
+  padding: 12px 14px;
+  background-color: white;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #9b8151;
+  box-shadow: 0 0 0 3px rgba(184, 154, 98, .12);
+}
+
+/* Common content cards */
+
+.premium-card {
+  background: white;
+  border: 1px solid #e9e5da;
+  padding: 25px;
+}
+
+.premium-card h5 {
+  color: #244333;
+}
+
+/* Alerts */
+
+.alert {
+  border-radius: 2px;
+  font-size: 14px;
+}
+
+/* Footer spacing */
+
+footer {
+  margin-top: auto;
+}
+
+/* Responsive pages */
+
+@media (max-width: 767px) {
+  .page-container {
+    padding: 30px 15px;
+  }
+
+  .page-title {
+    font-size: 30px;
+  }
+}
