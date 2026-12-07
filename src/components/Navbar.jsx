@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux'
 
 function Navbar() {
     const cartItems = useSelector(state => state.cart.items)
+    const isAuthenticated = useSelector(state => state.auth.isAuthenticated)
 
     const cartCount = cartItems.reduce(
         (total, item) => total + item.quantity,
@@ -33,13 +34,29 @@ function Navbar() {
                         </span>
                     </Link>
 
-                    <Link className="nav-link" to="/login">
-                        Login
-                    </Link>
+                    {isAuthenticated && (
+                        <>
+                            <Link className="nav-link" to="/orders">
+                                My Orders
+                            </Link>
 
-                    <Link className="nav-link" to="/register">
-                        Register
-                    </Link>
+                            <Link className="nav-link" to="/profile">
+                                My Profile
+                            </Link>
+                        </>
+                    )}
+
+                    {!isAuthenticated && (
+                        <>
+                            <Link className="nav-link" to="/login">
+                                Login
+                            </Link>
+
+                            <Link className="nav-link" to="/register">
+                                Register
+                            </Link>
+                        </>
+                    )}
                 </div>
             </div>
         </nav>

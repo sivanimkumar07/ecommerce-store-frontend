@@ -11,6 +11,8 @@ import Products from './pages/Products'
 import Cart from './pages/Cart'
 import Checkout from './pages/Checkout'
 import OrderSuccess from './pages/OrderSuccess'
+import OrderHistory from './pages/OrderHistory'
+import Profile from './pages/Profile'
 
 function App() {
   return (
@@ -27,6 +29,8 @@ function App() {
             <Route path="/cart" element={<Cart />} />
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/order-success" element={<OrderSuccess />} />
+            <Route path="/orders" element={<OrderHistory />} />
+            <Route path="/profile" element={<Profile />} />
           </Routes>
         </main>
 
