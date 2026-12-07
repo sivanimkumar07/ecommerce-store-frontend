@@ -36,6 +36,10 @@ function Navbar() {
 
                     {isAuthenticated && (
                         <>
+                            <Link className="nav-link" to="/checkout">
+                                Checkout
+                            </Link>
+
                             <Link className="nav-link" to="/orders">
                                 My Orders
                             </Link>
