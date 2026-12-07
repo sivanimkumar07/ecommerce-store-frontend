@@ -1,31 +1,42 @@
 
-import './App.css'
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+
+import Home from './pages/Home'
+import Login from './pages/Login'
+import Register from './pages/Register'
+import Products from './pages/Products'
 
 function App() {
   return (
-    <div className="container-fluid p-0">
-      <header className="bg-dark text-white py-3">
+    <BrowserRouter>
+      <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
         <div className="container">
-          <h3 className="mb-0">E-Commerce Store</h3>
-        </div>
-      </header>
+          <Link className="navbar-brand" to="/">
+            E-Commerce Store
+          </Link>
 
-      <main className="container py-5 text-center">
-        <h1>Welcome to Our Store</h1>
-        <p className="text-muted">
-          Discover quality products at great prices.
-        </p>
-        <button className="btn btn-success">
-          Explore Products
-        </button>
-      </main>
+          <div className="navbar-nav ms-auto">
+            <Link className="nav-link" to="/">Home</Link>
+            <Link className="nav-link" to="/products">Products</Link>
+            <Link className="nav-link" to="/login">Login</Link>
+            <Link className="nav-link" to="/register">Register</Link>
+          </div>
+        </div>
+      </nav>
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/products" element={<Products />} />
+      </Routes>
 
       <footer className="bg-light text-center py-3">
         <p className="mb-0">
           © 2026 E-Commerce Store. All rights reserved.
         </p>
       </footer>
-    </div>
+    </BrowserRouter>
   )
 }
 
