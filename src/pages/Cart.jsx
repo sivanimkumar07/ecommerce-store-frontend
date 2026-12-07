@@ -1,5 +1,7 @@
 
 import { useDispatch, useSelector } from 'react-redux'
+import { useNavigate } from 'react-router-dom'
+
 import {
     increaseQuantity,
     decreaseQuantity,
@@ -8,6 +10,8 @@ import {
 
 function Cart() {
     const dispatch = useDispatch()
+    const navigate = useNavigate()
+
     const cartItems = useSelector(state => state.cart.items)
 
     const totalAmount = cartItems.reduce(
@@ -25,6 +29,13 @@ function Cart() {
                     <p className="text-muted">
                         Add some products to your cart.
                     </p>
+
+                    <button
+                        className="btn btn-success"
+                        onClick={() => navigate('/products')}
+                    >
+                        Browse Products
+                    </button>
                 </div>
             ) : (
                 <>
@@ -72,7 +83,9 @@ function Cart() {
                                         </td>
 
                                         <td>
-                                            ₹{(Number(item.price) * item.quantity).toLocaleString('en-IN')}
+                                            ₹{(
+                                                Number(item.price) * item.quantity
+                                            ).toLocaleString('en-IN')}
                                         </td>
 
                                         <td>
@@ -93,6 +106,13 @@ function Cart() {
                         <h4>
                             Total: ₹{totalAmount.toLocaleString('en-IN')}
                         </h4>
+
+                        <button
+                            className="btn btn-success mt-3 px-4"
+                            onClick={() => navigate('/checkout')}
+                        >
+                            Proceed to Checkout
+                        </button>
                     </div>
                 </>
             )}
