@@ -1,7 +1,7 @@
 
 import { useState } from 'react'
 import { useDispatch } from 'react-redux'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 import api from '../services/api'
 import { loginSuccess } from '../redux/slices/authSlice'
@@ -14,6 +14,7 @@ function Login() {
     const [password, setPassword] = useState('')
     const [error, setError] = useState('')
     const [loading, setLoading] = useState(false)
+    const [showPassword, setShowPassword] = useState(false)
 
     const handleLogin = async (e) => {
         e.preventDefault()
@@ -44,11 +45,32 @@ function Login() {
     }
 
     return (
-        <div className="container py-5">
-            <div className="row justify-content-center">
-                <div className="col-md-5">
-                    <div className="card shadow-sm p-4">
-                        <h2 className="text-center mb-4">Login</h2>
+        <main className="auth-page">
+            <div className="container">
+                <div className="auth-card">
+
+                    <div className="auth-image-panel">
+                        <div>
+                            <span>WELCOME TO EVERGREEN</span>
+                            <h2>Good things are waiting for you.</h2>
+                            <p>
+                                Discover beautiful products and enjoy
+                                a delightful shopping experience.
+                            </p>
+                        </div>
+
+                        <img
+                            src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=85"
+                            alt="Shopping collection"
+                        />
+                    </div>
+
+                    <div className="auth-form-panel">
+                        <span className="section-label">YOUR ACCOUNT</span>
+                        <h1>Welcome Back</h1>
+                        <p className="auth-description">
+                            Sign in to continue your shopping journey.
+                        </p>
 
                         {error && (
                             <div className="alert alert-danger">
@@ -57,13 +79,14 @@ function Login() {
                         )}
 
                         <form onSubmit={handleLogin}>
-                            <div className="mb-3">
+                            <div className="mb-4">
                                 <label className="form-label">
                                     Email Address
                                 </label>
+
                                 <input
                                     type="email"
-                                    className="form-control"
+                                    className="form-control auth-input"
                                     placeholder="Enter your email"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
@@ -71,32 +94,50 @@ function Login() {
                                 />
                             </div>
 
-                            <div className="mb-3">
+                            <div className="mb-4">
                                 <label className="form-label">
                                     Password
                                 </label>
-                                <input
-                                    type="password"
-                                    className="form-control"
-                                    placeholder="Enter your password"
-                                    value={password}
-                                    onChange={(e) => setPassword(e.target.value)}
-                                    required
-                                />
+
+                                <div className="password-field">
+                                    <input
+                                        type={showPassword ? 'text' : 'password'}
+                                        className="form-control auth-input"
+                                        placeholder="Enter your password"
+                                        value={password}
+                                        onChange={(e) => setPassword(e.target.value)}
+                                        required
+                                    />
+
+                                    <button
+                                        type="button"
+                                        className="password-toggle"
+                                        onClick={() => setShowPassword(!showPassword)}
+                                    >
+                                        {showPassword ? 'Hide' : 'Show'}
+                                    </button>
+                                </div>
                             </div>
 
                             <button
                                 type="submit"
-                                className="btn btn-success w-100"
+                                className="auth-submit-btn"
                                 disabled={loading}
                             >
-                                {loading ? 'Logging in...' : 'Login'}
+                                {loading ? 'Signing In...' : 'Sign In'}
                             </button>
                         </form>
+
+                        <p className="auth-switch">
+                            Don't have an account?
+                            {' '}
+                            <Link to="/register">Create Account</Link>
+                        </p>
                     </div>
+
                 </div>
             </div>
-        </div>
+        </main>
     )
 }
 
