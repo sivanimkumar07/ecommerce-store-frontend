@@ -1,7 +1,15 @@
 
 import { Link } from 'react-router-dom'
+import { useSelector } from 'react-redux'
 
 function Navbar() {
+    const cartItems = useSelector(state => state.cart.items)
+
+    const cartCount = cartItems.reduce(
+        (total, item) => total + item.quantity,
+        0
+    )
+
     return (
         <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
             <div className="container">
@@ -16,6 +24,13 @@ function Navbar() {
 
                     <Link className="nav-link" to="/products">
                         Products
+                    </Link>
+
+                    <Link className="nav-link" to="/cart">
+                        Cart
+                        <span className="badge bg-success ms-1">
+                            {cartCount}
+                        </span>
                     </Link>
 
                     <Link className="nav-link" to="/login">
